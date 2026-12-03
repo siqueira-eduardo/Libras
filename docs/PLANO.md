@@ -20,21 +20,26 @@ Um aplicativo para Android que permite à minha cunhada (surda e muda, conhece u
 | Avatar de Libras | VLibras como primeira opção, com interface trocável |
 | Privacidade | O vídeo da câmera nunca sai do aparelho. Guardamos só o texto das mensagens e os pontos (coordenadas) dos gestos cadastrados |
 
-## Decisões atualizadas
+## Decisões atualizadas (somente serviços gratuitos)
 
 | Tema | Decisão |
 |---|---|
-| Banco, login e notificações | **Firebase** (Firestore, Auth, FCM) |
-| Hospedagem | **Firebase Hosting** |
-| Primeira entrega | PWA; depois empacotado em APK com **Capacitor** |
+| Login | Firebase Authentication, com login por Google ou e-mail. Evitar login por SMS, que tem custo fora da cota |
+| Banco de dados e mensagens em tempo real | Firestore, plano Spark (gratuito) |
+| Hospedagem | Firebase Hosting (gratuito) ou GitHub Pages, como alternativa |
+| Primeira entrega | PWA; depois empacotado em APK com Capacitor |
+| Distribuição do APK | Arquivo direto no celular (gratuito). Google Play fica de fora por causa da taxa de US$ 25 |
 | Pessoas sem o app | Link de convite que abre no navegador, sem instalação |
-| Avatar | VLibras, com API ainda a confirmar (rascunho de contato em `docs/contato-vlibras.md`) |
+| Avatar | VLibras, se a API for gratuita. Confirmar com a equipe (rascunho em `docs/contato-vlibras.md`). Hand Talk fica de fora por ser paga |
+
+## Limitação do plano gratuito
+
+Notificações em segundo plano (avisar quando o app está fechado) precisam de funções na nuvem, que o plano gratuito do Firebase não oferece de forma confiável. Por isso, a primeira versão recebe mensagens quando o app está aberto. Se o aviso em segundo plano for necessário, avaliamos depois uma alternativa gratuita.
 
 ## Pontos em aberto
 
-1. **Confirmar limites gratuitos do Firebase** antes de criar o projeto (o plano Blaze exige cartão, mesmo com uso dentro da cota).
-2. **Termos e API do VLibras:** enviar o contato da equipe oficial. Se não houver API, avaliar a Hand Talk (comercial).
-3. **Publicação do APK:** distribuição direta por arquivo, ou Google Play (taxa única de cerca de US$ 25).
+1. **Cotas exatas do Firestore e do Hosting** no plano Spark: confirmar na [página de preços do Firebase](https://firebase.google.com/pricing) antes do Marco 1.
+2. **API do VLibras:** confirmar se o uso em app próprio é gratuito. Sem isso, o avatar fica para depois.
 
 ## Protótipo em andamento
 
