@@ -20,11 +20,25 @@ Um aplicativo para Android que permite à minha cunhada (surda e muda, conhece u
 | Avatar de Libras | VLibras como primeira opção, com interface trocável |
 | Privacidade | O vídeo da câmera nunca sai do aparelho. Guardamos só o texto das mensagens e os pontos (coordenadas) dos gestos cadastrados |
 
+## Decisões atualizadas
+
+| Tema | Decisão |
+|---|---|
+| Banco, login e notificações | **Firebase** (Firestore, Auth, FCM) |
+| Hospedagem | **Firebase Hosting** |
+| Primeira entrega | PWA; depois empacotado em APK com **Capacitor** |
+| Pessoas sem o app | Link de convite que abre no navegador, sem instalação |
+| Avatar | VLibras, com API ainda a confirmar (rascunho de contato em `docs/contato-vlibras.md`) |
+
 ## Pontos em aberto
 
-1. **Contas e hospedagem:** criar conta gratuita no Supabase (login, banco de dados, mensagens em tempo real) e na Vercel (hospedagem). Você confirma?
-2. **Pessoas que não sabem Libras:** proposta de acesso por **link, sem instalar nada**. A pessoa abre o link no navegador, entra com um nome e conversa por texto. Você concorda?
-3. **Termos do VLibras:** confirmar se o uso no app próprio é permitido (o widget é LGPL v3; os termos da API não foram confirmados).
+1. **Confirmar limites gratuitos do Firebase** antes de criar o projeto (o plano Blaze exige cartão, mesmo com uso dentro da cota).
+2. **Termos e API do VLibras:** enviar o contato da equipe oficial. Se não houver API, avaliar a Hand Talk (comercial).
+3. **Publicação do APK:** distribuição direta por arquivo, ou Google Play (taxa única de cerca de US$ 25).
+
+## Protótipo em andamento
+
+O Marco 0 está em `prototipo-gestos/`. Ele ainda precisa ser testado no celular Android dela.
 
 ## Arquitetura sugerida
 

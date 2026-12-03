@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protótipo de gestos</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; }
+      .video-wrap { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+      video, canvas { width: 100%; border-radius: 8px; }
+      canvas { position: absolute; inset: 0; pointer-events: none; }
+      .painel { max-width: 640px; margin: 12px auto; display: grid; gap: 10px; }
+      button { font-size: 1.2rem; padding: 14px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; }
+      button.gravando { background: #dc2626; }
+      button.perigo { background: #7f1d1d; font-size: 1rem; padding: 8px; }
+      input { font-size: 1.2rem; padding: 12px; border-radius: 10px; border: 1px solid #555; background: #222; color: #eee; }
+      .modo { display: flex; gap: 8px; }
+      .modo button { flex: 1; background: #374151; }
+      .modo button.ativo { background: #2563eb; }
+      #resultado { font-size: 1.4rem; min-height: 2em; }
+      #status { font-size: 0.95rem; color: #9ca3af; }
+      ul { padding-left: 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="video-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="painel">
+      <button id="btnCamera">Ligar câmera</button>
+
+      <div class="modo">
+        <button id="modoCadastrar" class="ativo">Cadastrar</button>
+        <button id="modoReconhecer">Reconhecer</button>
+      </div>
+
+      <input id="nomeGesto" placeholder="Nome do gesto (ex.: água)" />
+      <button id="btnGravar" disabled>Gravar (toque para começar e parar)</button>
+
+      <div id="resultado"></div>
+      <div id="status">Aguardando câmera.</div>
+
+      <strong>Gestos cadastrados</strong>
+      <ul id="lista"></ul>
+      <button id="btnExportar" class="perigo">Exportar gestos (JSON)</button>
+      <button id="btnApagarTudo" class="perigo">Apagar todos os gestos</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
