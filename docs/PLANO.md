@@ -1,0 +1,99 @@
+# Plano do projeto: app de mensagens com Libras
+
+## Objetivo
+
+Um aplicativo para Android que permite à minha cunhada (surda e muda, conhece um pouco de Libras) trocar mensagens com a família e com pessoas que não sabem Libras.
+
+- Ela **faz gestos** com a câmera do celular; o app **reconhece** os gestos que ela mesma cadastrou e transforma em texto.
+- As pessoas que ela quer alcançar recebem **texto** (e podem ouvir a mensagem em voz alta).
+- Ela pode **ler as mensagens recebidas** e, quando possível, ver a tradução em Libras feita por um avatar.
+
+## Decisões já tomadas
+
+| Tema | Decisão |
+|---|---|
+| Aparelho dela | Android |
+| Com quem ela conversa | Eu, a família e pessoas que não sabem Libras |
+| Onde programamos | Meu notebook |
+| Formato | Aplicativo web instalável (PWA), acessado pelo Chrome no Android |
+| Reconhecimento de gestos | Personalizado: ela cadastra os próprios gestos |
+| Avatar de Libras | VLibras como primeira opção, com interface trocável |
+| Privacidade | O vídeo da câmera nunca sai do aparelho. Guardamos só o texto das mensagens e os pontos (coordenadas) dos gestos cadastrados |
+
+## Pontos em aberto
+
+1. **Contas e hospedagem:** criar conta gratuita no Supabase (login, banco de dados, mensagens em tempo real) e na Vercel (hospedagem). Você confirma?
+2. **Pessoas que não sabem Libras:** proposta de acesso por **link, sem instalar nada**. A pessoa abre o link no navegador, entra com um nome e conversa por texto. Você concorda?
+3. **Termos do VLibras:** confirmar se o uso no app próprio é permitido (o widget é LGPL v3; os termos da API não foram confirmados).
+
+## Arquitetura sugerida
+
+```
+Celular Android (Chrome, PWA)
+ ├── Câmera → MediaPipe Hands (no navegador) → pontos das mãos
+ │              └── Reconhecedor de gestos (compara com os gestos cadastrados)
+ ├── Interface de mensagens
+ ├── Voz do celular (ler mensagens em voz alta)
+ └── Avatar VLibras (traduzir mensagens recebidas para Libras)
+
+Supabase
+ ├── Autenticação (contas e links de convite)
+ ├── Banco de dados (usuários, conversas, mensagens, gestos cadastrados)
+ └── Tempo real (entrega de mensagens)
+
+Vercel
+ └── Hospedagem do PWA
+```
+
+### Stack
+
+- **Frontend:** Next.js (App Router) + TypeScript, configurado como PWA.
+- **Reconhecimento:** `@mediapipe/tasks-vision` (Hand Landmarker), rodando no navegador.
+- **Backend:** Supabase (sem servidor próprio no começo).
+- **Hospedagem:** Vercel.
+
+## Ambiente de desenvolvimento (notebook)
+
+- Node.js 22 ou superior, Git, editor de código.
+- Clonar o repositório `siqueira-eduardo/libras` e trabalhar na branch `ccr-bb19aeef-fd4jvk`.
+- Para testar a câmera no celular dela, é preciso HTTPS (a Vercel já fornece). Em desenvolvimento local, usar `localhost` ou um túnel HTTPS.
+- Testes de reconhecimento precisam ser feitos **no celular dela**, com a iluminação e o enquadramento reais.
+
+## Marcos
+
+### Marco 0: prova de conceito do reconhecimento (antes de qualquer outra coisa)
+- Tela de teste com a câmera e os pontos das mãos desenhados na tela.
+- Cadastro de **5 gestos**, com 10 a 20 amostras cada.
+- Reconhecimento em tempo real, mostrando as 3 opções mais prováveis e a confiança.
+- **Critério de sucesso:** precisão adequada para os 5 gestos no celular dela. Se não atingir, ajustamos antes de seguir.
+
+### Marco 1: base do app
+- Login, perfil e lista de contatos.
+- Conversa de texto entre dois usuários, em tempo real.
+- Instalação como PWA no Android.
+
+### Marco 2: gestos dentro das mensagens
+- Ela faz o gesto → reconhecido → vira texto → ela confirma → envia.
+- Tela de cadastro de gestos com nome, revisão e correção.
+
+### Marco 3: acesso para quem não tem o app
+- Link de convite que abre a conversa no navegador, sem instalação.
+- Botão para ouvir a mensagem em voz alta (voz do celular).
+
+### Marco 4: avatar
+- Mensagens recebidas podem ser traduzidas para Libras pelo avatar.
+- Interface de avatar trocável (VLibras como padrão).
+
+## Riscos
+
+| Risco | Como reduzir |
+|---|---|
+| Reconhecimento impreciso | Marco 0 antes de tudo; confirmação com opções; cadastro com muitas amostras |
+| Iluminação e enquadramento | Orientação na tela e teste no ambiente real |
+| Avatar pouco claro | Testar com ela; manter o texto como principal |
+| Termos do VLibras | Confirmar antes do Marco 4 |
+| Dados pessoais | Não guardar vídeo; dados protegidos no Supabase |
+
+## Testes com ela
+
+Cada marco termina com teste no celular dela. Os resultados (o que funcionou, o que confundiu, o que faltou) guiam o próximo passo.
