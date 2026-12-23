@@ -55,27 +55,24 @@ Celular Android (Chrome, PWA)
  ├── Voz do celular (ler mensagens em voz alta)
  └── Avatar VLibras (traduzir mensagens recebidas para Libras)
 
-Supabase
- ├── Autenticação (contas e links de convite)
- ├── Banco de dados (usuários, conversas, mensagens, gestos cadastrados)
- └── Tempo real (entrega de mensagens)
-
-Vercel
- └── Hospedagem do PWA
+Firebase (plano Spark, gratuito)
+ ├── Authentication (contas e links de convite)
+ ├── Firestore (usuários, conversas, mensagens, gestos, tempo real)
+ └── Hosting (PWA)
 ```
 
 ### Stack
 
 - **Frontend:** Next.js (App Router) + TypeScript, configurado como PWA.
 - **Reconhecimento:** `@mediapipe/tasks-vision` (Hand Landmarker), rodando no navegador.
-- **Backend:** Supabase (sem servidor próprio no começo).
-- **Hospedagem:** Vercel.
+- **Backend:** Firebase Authentication e Firestore (sem servidor próprio no começo).
+- **Hospedagem:** Firebase Hosting.
 
 ## Ambiente de desenvolvimento (notebook)
 
 - Node.js 22 ou superior, Git, editor de código.
 - Clonar o repositório `siqueira-eduardo/libras` e trabalhar na branch `ccr-bb19aeef-fd4jvk`.
-- Para testar a câmera no celular dela, é preciso HTTPS (a Vercel já fornece). Em desenvolvimento local, usar `localhost` ou um túnel HTTPS.
+- Para testar a câmera no celular dela, é preciso HTTPS (o Firebase Hosting já fornece). Em desenvolvimento local, usar `localhost` ou um túnel HTTPS.
 - Testes de reconhecimento precisam ser feitos **no celular dela**, com a iluminação e o enquadramento reais.
 
 ## Marcos
@@ -111,7 +108,7 @@ Vercel
 | Iluminação e enquadramento | Orientação na tela e teste no ambiente real |
 | Avatar pouco claro | Testar com ela; manter o texto como principal |
 | Termos do VLibras | Confirmar antes do Marco 4 |
-| Dados pessoais | Não guardar vídeo; dados protegidos no Supabase |
+| Dados pessoais | Não guardar vídeo; dados protegidos pelas regras de segurança do Firestore |
 
 ## Testes com ela
 

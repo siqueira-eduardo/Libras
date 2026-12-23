@@ -18,7 +18,10 @@ export function normalizarMao(pontos: Ponto[]): Quadro {
 
   const saida: number[] = [];
   for (const p of pontos) {
-    saida.push((p.x - pulso.x) / escala, (p.y - pulso.y) / escala, (p.z - pulso.z) / escala);
+    // 3 casas decimais bastam para comparar e economizam muito espaço no localStorage.
+    for (const v of [p.x - pulso.x, p.y - pulso.y, p.z - pulso.z]) {
+      saida.push(Math.round((v / escala) * 1000) / 1000);
+    }
   }
   return saida;
 }

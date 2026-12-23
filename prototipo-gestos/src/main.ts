@@ -32,6 +32,19 @@ let modo: "cadastrar" | "reconhecer" = "cadastrar";
 let gravando = false;
 let quadrosGravados: Quadro[] = [];
 let inicioGravacao = 0;
+let ultimoTempoVideo = -1;
+
+/** Salva os gestos; avisa se o navegador não tiver mais espaço. */
+function persistir(): boolean {
+  try {
+    salvarGestos(gestos);
+    return true;
+  } catch {
+    status.textContent =
+      "Sem espaço no navegador: a última mudança não foi salva. Exporte os gestos agora.";
+    return false;
+  }
+}
 
 function atualizarLista(): void {
   lista.innerHTML = "";
@@ -43,7 +56,7 @@ function atualizarLista(): void {
     apagar.textContent = "apagar";
     apagar.onclick = () => {
       gestos = gestos.filter((x) => x !== g);
-      salvarGestos(gestos);
+      persistir();
       atualizarLista();
     };
     li.appendChild(apagar);
@@ -83,9 +96,9 @@ function pararGravacao(): void {
       return;
     }
     gestos = adicionarAmostra(gestos, nome, amostra);
-    salvarGestos(gestos);
+    const salvou = persistir();
     atualizarLista();
-    status.textContent = `Amostra salva para "${nome}".`;
+    if (salvou) status.textContent = `Amostra salva para "${nome}".`;
   } else {
     reconhecer(amostra);
   }
@@ -154,7 +167,7 @@ $<HTMLButtonElement>("btnExportar").onclick = () => {
 $<HTMLButtonElement>("btnApagarTudo").onclick = () => {
   if (!confirm("Apagar todos os gestos cadastrados?")) return;
   gestos = [];
-  salvarGestos(gestos);
+  persistir();
   atualizarLista();
 };
 
@@ -171,7 +184,9 @@ async function iniciarDeteccao(): Promise<void> {
 }
 
 function loop(): void {
-  if (landmarker && video.readyState >= 2) {
+  // Só processa quadros novos da câmera (a tela costuma atualizar mais rápido que ela).
+  if (landmarker && video.readyState >= 2 && video.currentTime !== ultimoTempoVideo) {
+    ultimoTempoVideo = video.currentTime;
     const agora = performance.now();
     ultimoResultado = landmarker.detectForVideo(video, agora);
     desenharPontos(ultimoResultado);
@@ -179,9 +194,9 @@ function loop(): void {
     if (gravando && ultimoResultado.landmarks.length > 0) {
       quadrosGravados.push(normalizarMao(ultimoResultado.landmarks[0]));
     }
-    if (gravando && agora - inicioGravacao > TEMPO_MAXIMO_MS) {
-      pararGravacao();
-    }
+  }
+  if (gravando && performance.now() - inicioGravacao > TEMPO_MAXIMO_MS) {
+    pararGravacao();
   }
   requestAnimationFrame(loop);
 }
