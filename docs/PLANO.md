@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Um aplicativo para Android que permite à minha cunhada (surda e muda, conhece um pouco de Libras) trocar mensagens com a família e com pessoas que não sabem Libras.
+Um aplicativo para Android que permite a uma pessoa surda, que conhece um pouco de Libras, trocar mensagens com a família e com pessoas que não sabem Libras.
 
-- Ela **faz gestos** com a câmera do celular; o app **reconhece** os gestos que ela mesma cadastrou e transforma em texto.
+- A pessoa **faz gestos** com a câmera do celular; o app **reconhece** os gestos que ela mesma cadastrou e transforma em texto.
 - As pessoas que ela quer alcançar recebem **texto** (e podem ouvir a mensagem em voz alta).
 - Ela pode **ler as mensagens recebidas** e, quando possível, ver a tradução em Libras feita por um avatar.
 
@@ -12,8 +12,8 @@ Um aplicativo para Android que permite à minha cunhada (surda e muda, conhece u
 
 | Tema | Decisão |
 |---|---|
-| Aparelho dela | Android |
-| Com quem ela conversa | Eu, a família e pessoas que não sabem Libras |
+| Aparelho de quem vai usar | Android |
+| Com quem conversa | Família e pessoas que não sabem Libras |
 | Onde programamos | Meu notebook |
 | Formato | Aplicativo web instalável (PWA), acessado pelo Chrome no Android |
 | Reconhecimento de gestos | Personalizado: ela cadastra os próprios gestos |
@@ -71,7 +71,7 @@ Firebase (plano Spark, gratuito)
 ## Ambiente de desenvolvimento (notebook)
 
 - Node.js 22 ou superior, Git, editor de código.
-- Clonar o repositório `siqueira-eduardo/libras` e trabalhar na branch `ccr-bb19aeef-fd4jvk`.
+- Clonar o repositório `siqueira-eduardo/libras` e trabalhar na branch principal.
 - Para testar a câmera no celular dela, é preciso HTTPS (o Firebase Hosting já fornece). Em desenvolvimento local, usar `localhost` ou um túnel HTTPS.
 - Testes de reconhecimento precisam ser feitos **no celular dela**, com a iluminação e o enquadramento reais.
 
